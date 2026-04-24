@@ -1,0 +1,264 @@
+
+
+# CAHIER DES CHARGES COMPLET – PROXYGAZ
+
+## PRÉSENTATION DU PROJET
+
+Nom : **ProxyGaz**
+
+Objectif :
+Permettre aux utilisateurs de trouver facilement du gaz disponible avec prix, réservation et suivi via un **site web**.
+
+Problèmes ciblés :
+
+* Rupture fréquente de stock
+* Manque d’information sur les prix
+* Déplacements inutiles
+* Perte de temps
+* Visibilité limitée pour les vendeurs
+
+Solution :
+Un **site web développé avec Laravel**, permettant :
+
+* Géolocalisation des vendeurs
+* Affichage du statut des boutiques
+* Disponibilité des modèles et prix (premium)
+* Réservation
+* Abonnement premium pour clients et vendeurs
+
+Authentification :
+
+* **Email + mot de passe**
+* Implémenté avec **Laravel Breeze**
+
+---
+
+# ACTEURS DU SYSTÈME
+
+## CLIENT
+
+### Gratuit
+
+* Voir boutiques ouvertes
+* Voir distance / localisation
+* Découverte uniquement
+* Ne voit pas la disponibilité des modèles ni les prix
+
+### Premium (300 F / mois)
+
+* Voir disponibilité par modèle (6kg, 12kg…)
+* Voir prix exact
+* Réserver
+* Priorité dans l’affichage des résultats
+* Historique des réservations
+
+---
+
+## VENDEUR
+
+### Gratuit
+
+* Créer un compte
+* Enregistrer une boutique
+* Mettre à jour le stock
+* Être visible sur la carte
+
+### Premium (1.000 F / mois)
+
+* Mise en avant de la boutique
+* Apparition prioritaire dans les recherches
+* Notification quand un client recherche son produit
+* Statistiques de visibilité
+
+---
+
+## ADMIN
+
+### Gestion des utilisateurs
+
+* Activer / suspendre comptes clients
+* Activer / suspendre vendeurs
+* Voir abonnements actifs
+* Historique des paiements
+
+### Gestion des vendeurs
+
+* Valider nouvelles boutiques
+* Modifier informations boutique
+* Supprimer boutique frauduleuse
+* Gérer statut premium
+
+### Gestion financière
+
+* Voir toutes transactions
+* Voir commissions
+* Export rapports mensuels
+* Modifier micro-commission
+
+### Gestion configuration
+
+* Modifier prix abonnement
+* Activer / désactiver réservation
+* Paramétrer API paiement
+* Paramètres géolocalisation
+
+### Statistiques
+
+* Nombre clients premium
+* Nombre vendeurs premium
+* Revenus journaliers / mensuels
+* Croissance
+
+---
+
+# BUDGET INITIAL
+
+## Technique annuel
+
+| Poste                 | Montant   |
+| --------------------- | --------- |
+| Hébergement serveur   | 110.000 F |
+| Nom de domaine        | 10.000 F  |
+| Maintenance technique | 50.000 F  |
+
+Total technique réel : **170.000 F**
+
+Budget sécurisé : **300.000 F**
+(imprévus techniques, bugs, frais bancaires)
+
+---
+
+# STRATÉGIE DE CROISSANCE
+
+## Clients
+
+| Temps        | Total clients | Premium |
+| ------------ | ------------- | ------- |
+| 3 mois       | 200           | 50      |
+| 6 mois       | 300           | 100     |
+| 1 an         | 500           | 150     |
+| Année 2 et 3 | 700           | 200     |
+
+## Vendeurs
+
+| Temps  | Vendeurs Premium |
+| ------ | ---------------- |
+| 3 mois | 20               |
+| 6 mois | 50               |
+| 1 an   | 100              |
+| Stable | 100              |
+
+---
+
+# MODÈLE ÉCONOMIQUE
+
+* Micro-commission : **100 F**
+* Abonnement client premium : **300 F / mois**
+* Abonnement vendeur premium : **1.000 F / mois**
+* Commission agrégateur paiement : **2,5 %**
+
+---
+
+# REVENUS ET BÉNÉFICE
+
+## Année 1
+
+* Clients moyen : 350 (150 premium)
+* Vendeurs moyen : 60
+* Revenus mensuels moyens : 140.000 F
+* Revenus annuels : 1.680.000 F
+* Bénéfice année 1 : 680.000 F
+
+## Année 2
+
+* Clients : 700 (200 premium)
+* Vendeurs : 100
+* Revenus mensuels : 280.000 F
+* Revenus annuels : 3.360.000 F
+* Bénéfice : 3.060.000 F
+
+## Année 3
+
+* Clients : 700 (200 premium)
+* Vendeurs : 100
+* Revenus mensuels : 280.000 F
+* Revenus annuels : 3.360.000 F
+* Bénéfice : 3.060.000 F
+
+Moyenne annuelle des revenus sur 3 ans :
+
+2.800.000 F
+
+Moyenne annuelle du bénéfice sur 3 ans :
+
+2.267.000 F
+
+Total bénéfice sur 3 ans :
+
+6.800.000 F
+
+---
+
+# ARCHITECTURE TECHNIQUE
+
+Backend :
+
+* **Laravel**
+
+Authentification :
+
+* **Laravel Breeze**
+* Email + mot de passe
+
+Base de données :
+
+* **MySQL**
+
+Interface :
+
+* Dashboard Admin Web
+* Interface Client
+* Interface Vendeur
+
+Géolocalisation :
+
+* **OpenStreetMap**
+* **ORS / OSRM / GraphHopper**
+
+---
+
+# SÉCURITÉ
+
+* Authentification par **email sécurisé**
+* Validation vendeur par admin
+* Protection API
+* Journalisation des activités
+* Sauvegarde automatique de la base de données
+
+---
+
+# RISQUES IDENTIFIÉS
+
+* Adoption lente des clients
+* Vendeurs ne mettant pas à jour le stock
+* Concurrence
+* Fraude sur réservations
+
+Solutions :
+
+* Contrôle admin
+* Historique des actions
+* Campagnes marketing ciblées
+* Suspension comptes inactifs
+
+---
+
+# CONCLUSION
+
+ProxyGaz est une plateforme web permettant de connecter clients et vendeurs de gaz afin d’améliorer la disponibilité de l’information et réduire les déplacements inutiles.
+
+Le projet repose sur un **site web Laravel avec authentification par email**, une gestion complète des vendeurs et des abonnements premium.
+
+Le budget initial sécurisé est de **1.000.000 F**, avec une **moyenne annuelle de bénéfice estimée à environ 2.267.000 F sur 3 ans**.
+
+---
